@@ -55,7 +55,7 @@ export default function FlashcardsScreen() {
     })();
   }, []);
     useEffect(() => {
-      if (!isLoaded) return; // avoid saving before initial load
+      if (!isLoaded) return; 
       saveCards(cards);
     }, [cards, isLoaded]);
 
@@ -68,7 +68,6 @@ export default function FlashcardsScreen() {
     setIndex((prev) => (prev + 1) % cards.length);
   };
 
-  // 🔹 adjustStrength: simple spaced-repetition style scoring (0–5)
   const adjustStrength = (delta: number) => {
     setCards((prev) =>
       prev.map((card, i) => {
@@ -87,7 +86,6 @@ export default function FlashcardsScreen() {
     const trimmedBack = newBack.trim();
 
     if (!trimmedFront || !trimmedBack) {
-      // simple validation, later you can upgrade this
       return;
     }
 
@@ -96,7 +94,7 @@ export default function FlashcardsScreen() {
       {
         front: trimmedFront,
         back: trimmedBack,
-        strength: 0, // new cards start as "weak"
+        strength: 0, 
       },
     ];
 
@@ -104,14 +102,12 @@ export default function FlashcardsScreen() {
     setNewFront("");
     setNewBack("");
 
-    // If this was the first card, reset index to 0
     if (updated.length === 1) {
       setIndex(0);
       setShowBack(false);
     }
   };
 
-  // 🔹 Derived "dashboard" metrics
   const masteredCount = cards.filter((c) => (c.strength ?? 0) >= 4).length;
   const weakCount = cards.filter((c) => (c.strength ?? 0) <= 1).length;
   const averageStrength =
@@ -121,7 +117,7 @@ export default function FlashcardsScreen() {
           (cards.reduce((sum, c) => sum + (c.strength ?? 0), 0) /
             cards.length) *
             10
-        ) / 10; // one decimal
+        ) / 10; 
 
   const strengthLabelFor = (s: number | undefined) => {
     const value = s ?? 0;
@@ -139,7 +135,8 @@ export default function FlashcardsScreen() {
         contentContainerStyle={styles.scrollContent}
         keyboardShouldPersistTaps="handled"
       >
-        <Text style={styles.header}>Flashcards MVP</Text>
+        <Text style={styles.header}>Spaced Flashcards</Text>
+
 
         {total > 0 && current ? (
           <>
